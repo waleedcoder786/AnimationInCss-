@@ -1,0 +1,125 @@
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Clip-path Animation</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      .main {
+        width: 100%;
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: #fff;
+      }
+
+      .left {
+        width: 40%;
+        height: 42.5%;
+        left: 150px;
+        position: relative;
+        transform-origin: center;
+        animation: rotate-left 5s linear infinite;
+        clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+      }
+      
+      .right {
+        width: 40%;
+        height: 42.5%;
+        left: -125px;
+        position: relative;
+        transform-origin: center;
+        animation: rotate-right 5s linear infinite;
+        clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+      }
+      @keyframes rotate-left {
+        0% {
+          background-color: red;
+          transform: rotate(90deg);
+        }
+        10% {
+          transform: rotate(90deg);
+        }
+        25% {
+          transform: rotate(180deg);
+          background-color: darkgoldenrod;
+        }
+        35% {
+          transform: rotate(180deg);
+          background-color: darkgoldenrod;
+        }
+        50% {
+          transform: rotate(270deg);
+          background-color: orange;
+        }
+        60% {
+          transform: rotate(270deg);
+          background-color: orange;
+        }
+        75% {
+          transform: rotate(360deg);
+          background-color: purple;
+        }
+        85% {
+          transform: rotate(360deg);
+          background-color: purple;
+        }
+        100% {
+          background-color: purple;
+          transform: rotate(450deg);
+        }
+      }
+
+      @keyframes rotate-right {
+        0% {
+          background-color: green;
+          transform: rotate(270deg);
+        }
+        10% {
+          transform: rotate(270deg);
+        }
+        25% {
+          transform: rotate(360deg);
+          background-color: darkgoldenrod;
+        }
+        35% {
+          transform: rotate(360deg);
+          background-color: darkgoldenrod;
+        }
+        50% {
+          transform: rotate(450deg);
+          background-color: orange;
+        }
+        60% {
+          transform: rotate(450deg);
+          background-color: orange;
+        }
+        75% {
+          transform: rotate(540deg);
+          background-color: purple;
+        }
+        85% {
+          transform: rotate(540deg);
+          background-color: purple;
+        }
+        100% {
+          background-color: purple;
+          transform: rotate(630deg);
+        }
+      }
+
+    </style>
+  </head>
+  <body>
+    <div class="main">
+      <div class="left"></div>
+      <div class="right"></div>
+    </div>
+  </body>
+</html>

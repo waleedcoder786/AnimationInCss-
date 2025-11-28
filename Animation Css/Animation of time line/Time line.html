@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Time Line</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        .main {
+            width: 99vmax;
+            height: 100vh;
+            background-color: #eee;
+            overflow: hidden;
+
+        }
+
+        .sub-main {
+            width: 100%;
+            height: 100vh;
+            padding: 1px;
+            /* background-color: darkgray; */
+        }
+
+        .sub-main-1 {
+            width: 40%;
+            height: 13%;
+            margin: auto;
+            /* background-color: dodgerblue; */
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            display: flex;
+            margin-top: 1%;
+        }
+
+        .p1 {
+            letter-spacing: 8px;
+            text-transform: uppercase;
+            font-size: 50px;
+            color: #999;
+        }
+
+        .main-div {
+            width: 35%;
+            height: 100%;
+            display: flex;
+            justify-content: space-evenly;
+            /* background-color: blue; */
+        }
+
+        .div {
+            width: 20px;
+            height: 20px;
+            background-color: blue;
+            border-radius: 50%;
+        }
+
+        .div:nth-child(2) {
+            background: red;
+        }
+
+        .div:nth-child(3) {
+            background: pink;
+        }
+
+        .div:nth-child(4) {
+            background: green
+        }
+
+        .div:nth-child(5) {
+            background: yellow;
+        }
+
+        .div:nth-child(6) {
+            background: orange;
+        }
+
+        .div:nth-child(7) {
+            background: purple;
+        }
+
+        .sub-main-2 {
+            width: 99vmax;
+            height: 78vh;
+            margin-top: 1%;
+            display: flex;
+            /* background-color: darkcyan; */
+        }
+
+        .anim-01 {
+            width: 13vmax;
+            height: 100%;
+            position: relative;
+        }
+
+        .line {
+            position: absolute;
+            height: 2px;
+            top: 50%;
+            width: 0vmax;
+            background-color: gray;
+            animation: first-line .5s ease forwards;
+        }
+
+        @keyframes first-line {
+            0% {
+                width: 0;
+            }
+
+            100% {
+                width: 12.5vmax;
+            }
+        }
+
+        .text {
+            position: absolute;
+            font-size: 40px;
+            left: 75%;
+            top: 20px;
+            color: blue;
+            animation: text .8s ease 3s forwards;
+            opacity: 0;
+        }
+
+        @keyframes text {
+            100% {
+                opacity: 1;
+                top: 25%;
+            }
+        }
+
+
+        .span1 {
+            position: absolute;
+            font-size: 50px;
+            left: 75%;
+            top: 70%;
+            color: blue;
+            animation: span .8s ease 3s forwards;
+            opacity: 0;
+        }
+
+        @keyframes span {
+            100% {
+                opacity: 1;
+                top: 60%;
+            }
+        }
+
+        .bottom-text {
+            width: max-content;
+            height: 55px;
+            /* background-color: saddlebrown; */
+            color: darkgrey;
+            top: 96%;
+            opacity: 0;
+            left: 40%;
+            padding: 4px;
+            font-size: 15px;
+            text-transform: uppercase;
+            position: absolute;
+            animation: bottom-text .7s ease 3s forwards;
+            overflow: hidden;
+        }
+
+        @keyframes bottom-text {
+            100% {
+                opacity: 1;
+                top: 80%;
+            }
+        }
+
+        .bottom-text::before {
+            content: '';
+            position: absolute;
+            height: 2px;
+            width: 80%;
+            background: blue;
+            bottom: 0px;
+            left: -100%;
+            animation: bottom-line .7s ease 3.5s forwards;
+        }
+
+        .up-text {
+            width: max-content;
+            height: 55px;
+            /* background-color: saddlebrown; */
+            color: darkgrey;
+            top: 96%;
+            opacity: 0;
+            left: 40%;
+            padding: 10px;
+            font-size: 15px;
+            text-transform: uppercase;
+            position: absolute;
+            animation: bottom-text .7s ease 3s forwards;
+            overflow: hidden;
+        }
+
+        .up-text::before {
+            content: '';
+            position: absolute;
+            height: 2px;
+            width: 80%;
+            background: blue;
+            top: 0px;
+            left: -100%;
+            animation: bottom-line .7s ease 3.5s forwards;
+        }
+
+        @keyframes bottom-line {
+            100% {
+                left: 0;
+            }
+        }
+
+        .border {
+            position: absolute;
+            top: 48.5%;
+            right: -5%;
+            width: 18px;
+            height: 18px;
+            z-index: 1111;
+            transform: scale(0);
+            background-color: blue;
+            border-radius: 50%;
+            animation: circle1 .5s ease .5s forwards;
+        }
+
+        @keyframes circle1 {
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .border::after {
+            position: absolute;
+            content: '';
+            width: 40px;
+            height: 40px;
+            left: -75%;
+            top: -70%;
+            border-radius: 50%;
+            transform: scale(0);
+            border: 2px solid blue;
+            animation: border-1 .5s ease 1s forwards;
+        }
+
+        @keyframes border-1 {
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .border::before {
+            position: absolute;
+            content: '';
+            width: 70px;
+            height: 70px;
+            top: -155%;
+            left: -155%;
+            border-radius: 50%;
+            transform: scale(0);
+            border: 2px solid gray;
+            animation: border-2 .5s ease 1.5s forwards;
+        }
+
+        @keyframes border-2 {
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .line2 {
+            position: absolute;
+            width: 25px;
+            height: 20%;
+            top: 57.4%;
+            right: -6%;
+            z-index: 11;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .line-02 {
+            position: absolute;
+            width: 2px;
+            height: 100%;
+            top: -100%;
+            background-color: blue;
+            animation: line02 .5s ease 2s forwards;
+        }
+
+        @keyframes line02 {
+            100% {
+                top: 0;
+            }
+        }
+
+        .line3 {
+            position: absolute;
+            width: 25px;
+            height: 20%;
+            top: 22.5%;
+            right: -8%;
+            z-index: 11;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .line3::before {
+            position: absolute;
+            content: '';
+            width: 14px;
+            height: 14px;
+            left: 27%;
+            top: 0px;
+            border-radius: 50%;
+            transform: scale(0);
+            animation: blue-line .6s ease 2.5s forwards;
+        }
+
+        .line-03 {
+            position: absolute;
+            width: 2px;
+            height: 100%;
+            top: 100%;
+            background-color: red;
+            animation: line03 .5s ease 2s forwards;
+        }
+
+        @keyframes line03 {
+            100% {
+                top: 0;
+            }
+        }
+
+        .line2::before {
+            position: absolute;
+            content: '';
+            width: 14px;
+            height: 14px;
+            left: 27%;
+            bottom: 0px;
+            border-radius: 50%;
+            background-color: blue;
+            transform: scale(0);
+            animation: blue-line .5s ease 2.5s forwards;
+        }
+
+        @keyframes blue-line {
+            100% {
+                transform: scale(1);
+            }
+        }
+
+
+
+        .half-border {
+            position: absolute;
+            top: 50%;
+            right: 1%;
+            width: 55px;
+            height: 60px;
+            z-index: 11;
+            overflow: hidden;
+        }
+
+        .up-half {
+            position: absolute;
+            top: 39%;
+            right: 0%;
+            width: 56px;
+            height: 58px;
+            transform: rotate(90deg);
+            z-index: 11;
+            overflow: hidden;
+        }
+
+
+        .half-border::before {
+            position: absolute;
+            content: '';
+            width: 100px;
+            height: 100px;
+            bottom: 7%;
+            left: 9%;
+            opacity: 0;
+            transform: scale(0);
+            border-radius: 50%;
+            border: 2px solid #999;
+            animation: half .5s ease 3s forwards;
+        }
+
+        @keyframes half {
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .anim-02 {
+            width: 13vmax;
+            height: 100%;
+            position: relative;
+            display: flex;
+        }
+
+        .span2 {
+            top: 57%;
+            animation: span2 .5s ease 3s forwards;
+        }
+
+        .bottom-text-2 {
+            top: 12%;
+            animation: para2 .5s ease 3s forwards;
+        }
+
+        @keyframes para2 {
+            100% {
+                opacity: 1;
+                top: 12%;
+            }
+        }
+
+        .bottom-text-2::after {
+            top: 0;
+        }
+
+        .span1 {
+            font-size: 40px;
+        }
+
+        .red {
+            background-color: red;
+        }
+
+        .line3::before {
+            background-color: blue;
+        }
+
+        .red::after {
+            border: 2px solid red;
+        }
+
+        .delay {
+            animation-delay: 4s;
+        }
+
+        .border-delay {
+            animation-delay: 4.5s;
+        }
+
+        .border-delay::after {
+            animation-delay: 5s;
+
+        }
+
+        .border-delay::before {
+            animation-delay: 5.5s;
+
+        }
+
+        .up-half::before {
+            animation-delay: 7.5s;
+        }
+
+        .line-03 {
+            animation-delay: 6s;
+        }
+
+        .line-03::after {
+            animation-delay: 7s;
+        }
+
+        .del::before {
+            animation-delay: 6.5s;
+            background-color: red;
+        }
+
+        .span1 {
+            animation-delay: 6.5s;
+        }
+
+        .bottom-text-2::before {
+            animation-delay: 7s;
+            background-color: red;
+        }
+
+        .bottom-text-2 {
+            animation-delay: 7s;
+        }
+
+        /* delay03 */
+
+        .delay3 {
+            animation-delay: 8s;
+        }
+
+        .border-delay3 {
+            background-color: pink;
+            animation-delay: 8.5s;
+        }
+
+        .border-delay3::after {
+            animation-delay: 9s;
+            border: 2px solid pink;
+
+        }
+
+        .border-delay3::before {
+            animation-delay: 9.5s;
+
+        }
+
+        .ad {
+            animation-delay: 10s;
+            background-color: pink;
+        }
+
+        .span3 {
+            animation-delay: 10s;
+        }
+
+        .del-3::before {
+            animation-delay: 10.5s;
+            background-color: pink;
+        }
+
+        .up-half3::before {
+            animation-delay: 11s;
+        }
+
+        .bottom-text-3 {
+            animation-delay: 11s;
+        }
+
+        .bottom-text-3::before {
+            animation-delay: 11.5s;
+            background-color: pink;
+        }
+
+        /* delay04 */
+        .delay4 {
+            animation-delay: 12s;
+        }
+
+        .border-delay4 {
+            animation-delay: 12.5s;
+        }
+
+        .border-delay4::after {
+            animation-delay: 13s;
+            border: 2px solid green;
+
+        }
+
+        .border-delay4::before {
+            animation-delay: 13.5s;
+
+        }
+
+        .cd {
+            animation-delay: 14s;
+            background-color: green;
+        }
+
+        .span4 {
+            animation-delay: 14.5s;
+        }
+
+        .del4::before {
+            animation-delay: 14.5s;
+            background-color: green;
+        }
+
+        .up-half4::before {
+            animation-delay: 15s;
+            border: 2px solid green;
+        }
+
+        .bottom-text-4 {
+            animation-delay: 15s;
+        }
+
+        .bottom-text-4::before {
+            background-color: green;
+            animation-delay: 15.5s;
+        }
+
+
+
+
+        /* delay05 */
+
+        .delay5 {
+            animation-delay: 16s;
+        }
+
+        .border-delay5 {
+            animation-delay: 16.5s;
+        }
+
+        .border-delay5::after {
+            animation-delay: 17s;
+            border: 2px solid yellow;
+        }
+
+        .border-delay5::before {
+            animation-delay: 17.5s;
+        }
+
+        .ef {
+            animation-delay: 18s;
+            background-color: yellow;
+        }
+
+        .span5 {
+            animation-delay: 18.5s;
+        }
+
+        .del5::before {
+            animation-delay: 18.5s;
+            background-color: yellow;
+        }
+
+        .up-half5::before {
+            animation-delay: 19s;
+            border: 2px solid yellow;
+        }
+
+        .bottom-text-5 {
+            animation-delay: 19s;
+        }
+
+        .bottom-text-5::before {
+            background-color: yellow;
+            animation-delay: 19.5s;
+        }
+
+
+
+        /* delay06 */
+
+        .delay6 {
+            animation-delay: 20s;
+        }
+
+        .border-delay6 {
+            animation-delay: 20.5s;
+        }
+
+        .border-delay6::after {
+            border: 2px solid orangered;
+            animation-delay: 21s;
+        }
+
+        .border-delay6::before {
+            animation-delay: 21.5s;
+        }
+
+        .gh {
+            background-color: orangered;
+            animation-delay: 22s;
+        }
+
+        .span6 {
+            animation-delay: 22.5s;
+        }
+
+        .del6::before {
+            background-color: orangered;
+            animation-delay: 22.5s;
+        }
+
+        .up-half6::before {
+            animation-delay: 23s;
+            border: 2px solid orangered;
+        }
+
+        .bottom-text-6 {
+            animation-delay: 23s;
+        }
+
+        .bottom-text-6::before {
+            animation-delay: 23.5s;
+            background-color: orangered;
+        }
+
+        /* delay07 */
+
+        .delay7 {
+            animation-delay: 23s;
+        }
+
+        .border-delay7 {
+            animation-delay: 23.5s;
+        }
+
+        .border-delay7::after {
+            animation-delay: 24s;
+            border: 2px solid purple;
+        }
+
+        .border-delay7::before {
+            animation-delay: 24.5s;
+        }
+
+        .ij {
+            background-color: purple;
+            animation-delay: 25s;
+        }
+
+        .span7 {
+            animation-delay: 25.5s;
+        }
+
+        .del7::before {
+            background-color: purple;
+            animation-delay: 25.5s;
+        }
+
+        .up-half7::before {
+            border: 2px solid purple;
+            animation-delay: 26s;
+        }
+
+        .bottom-text-7 {
+            animation-delay: 26s;
+        }
+
+        .bottom-text-7::before {
+            animation-delay: 26.5s;
+            background-color: purple;
+        }
+        .delay8 {
+            animation-delay: 27s;
+        }
+        @media screen and (max-width:1056px) {
+            .sub-main-1 {
+                width: max-content;
+            }
+            .half-border {
+                right: 2%;
+                /* top: 50.5%; */
+            }
+            .curve::before {
+                border: 1px solid gray;
+            }
+            .border::before {
+                width: 40px;
+                height: 40px;
+                top: -224%;
+                left: -215%;
+            }
+            .border {
+                width: 8px;
+                height: 8px;
+            }
+            .border::after {
+                width: 18px;
+                height: 18px;
+
+            }
+            .half-border::before {
+                border-radius: 40%;
+            }
+            .half-border {
+                right: -2%;
+                width: 38px;
+                height: 38px;
+            }
+            .up-half {
+                top: 41%;
+            }
+            .text {
+                font-size: 25px;
+            }
+            .up-text {
+                font-size: 8px !important;
+            }
+            .bottom-text {
+                height: 27px;
+                font-size: 8px !important;
+            }
+            .line2 {
+                top: 54%;
+                right: -12%;
+            }
+            .line3 {
+                top: 24%;
+            }
+            .line {
+                top: 49.5%;
+            }
+        }
+        @media screen and (max-width:920px) {
+            .half-border {
+                right: 1%;
+            }
+        }
+        @media screen and (max-width:750px) {
+            .half-border {
+                right: 4%;
+            }
+        }
+        @media screen and (max-width:530px) {
+            .sub-main-1 {
+                width: max-content;
+            }
+
+            .half-border {
+                right: 2%;
+                /* top: 50.5%; */
+            }
+
+            .curve::before {
+                border: 1px solid gray;
+            }
+            .border::before {
+                width: 30px;
+                height: 30px;
+                top: -302%;
+                left: -281%;
+            }
+            .line {
+                top: 49%;
+            }
+            .border {
+                width: 5px;
+                height: 5px;
+            }
+            .border::after {
+                width: 13px;
+                height: 13px;
+                left: -124%;
+                top: -118%;
+            }
+            .half-border::before {
+                border-radius: 33%;
+            }
+            .half-border {
+                right: 4%;
+                width: 31px;
+                height: 30px;
+            }
+            .up-half {
+                top: 41%;
+            }
+            .text {
+                font-size: 25px;
+            }
+            .up-text {
+                font-size: 8px !important;
+            }
+            .bottom-text {
+                height: 27px;
+                font-size: 8px !important;
+            }
+            .line2 {
+                top: 53%;
+                right: -20%;
+            }
+            .line3 {
+                top: 24%;
+            }
+        
+        }
+    </style>
+</head>
+
+<body>
+    <div class="main">
+        <div class="sub-main">
+            <div class="sub-main-1">
+                <p class="p1">timeline slide</p>
+                <div class="main-div">
+                    <div class="div"></div>
+                    <div class="div"></div>
+                    <div class="div"></div>
+                    <div class="div"></div>
+                    <div class="div"></div>
+                    <div class="div"></div>
+                    <div class="div"></div>
+                </div>
+            </div>
+            <div class="sub-main-2">
+                <div class="anim-01">
+                    <div class="text">2003</div>
+                    <div class="line"></div>
+                    <div class="border"></div>
+                    <div class="line2">
+                        <div class="line-02"></div>
+                    </div>
+                    <div class="half-border "></div>
+                    <p class="bottom-text ">you need to add <br> your own bullet points</p>
+                </div>
+                <div class="anim-02">
+                    <div class="text span1" style="color: red;">2009</div>
+                    <div class="line delay"></div>
+                    <div class="border red border-delay"></div>
+                    <div class="line2 line3 del ">
+                        <div class="line-03"></div>
+                    </div>
+                    <div class="half-border up-half curve"></div>
+                    <p class="bottom-text bottom-text-2 up-text">you need to add <br> your own bullet points</p>
+                </div>
+
+                <div class="anim-01">
+                    <div class="text span3" style="color: pink;">2011</div>
+                    <div class="line delay3"></div>
+                    <div class="border border-delay3"></div>
+                    <div class="line2  del-3">
+                        <div class="line-02 ad"></div>
+                    </div>
+                    <div class="half-border  up-half3 "></div>
+                    <p class="bottom-text bottom-text-3">you need to add <br> your own bullet points</p>
+                </div>
+
+                <div class="anim-02">
+                    <div class="text span4 span1" style="color:green;">2013</div>
+                    <div class="line delay4"></div>
+                    <div class="border red border-delay4" style="background-color: green;"></div>
+                    <div class="line2 line3 del4 ">
+                        <div class="line-03 cd"></div>
+                    </div>
+                    <div class="half-border up-half up-half4  curve"></div>
+                    <p class="bottom-text  bottom-text-2 bottom-text-4 up-text">you need to add <br> your own bullet
+                        points</p>
+                </div>
+
+
+
+                <div class="anim-01">
+                    <div class="text span5" style="color: yellow;">2014</div>
+                    <div class="line delay5"></div>
+                    <div class="border border-delay5" style="background-color: yellow;"></div>
+                    <div class="line2  del5">
+                        <div class="line-02 ef"></div>
+                    </div>
+                    <div class="half-border  up-half5 "></div>
+                    <p class="bottom-text bottom-text-5 ">you need to add <br> your own bullet points</p>
+                </div>
+
+
+                <div class="anim-02">
+                    <div class="text span6 span1" style="color:orangered;">2019</div>
+                    <div class="line delay6"></div>
+                    <div class="border red border-delay6" style="background-color: orangered;"></div>
+                    <div class="line2 line3 del6 ">
+                        <div class="line-03 gh"></div>
+                    </div>
+                    <div class="half-border up-half up-half6  curve "></div>
+                    <p class="bottom-text  bottom-text-2 bottom-text-6 up-text">you need to add <br> your own bullet
+                        points</p>
+                </div>
+
+                <div class="anim-01">
+                    <div class="text span7" style="color:purple;">2021</div>
+                    <div class="line delay7"></div>
+                    <div class="border border-delay7" style="background-color: purple;"></div>
+                    <div class="line2  del7">
+                        <div class="line-02 ij"></div>
+                    </div>
+                    <div class="half-border  up-half7 "></div>
+                    <p class="bottom-text bottom-text-7 ">you need to add <br> your own bullet points</p>
+                </div>
+                <div class="anim-02">
+                    <div class="line delay8"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Text Animation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        .main {
+            width: 100%;
+
+        }
+
+        .sub-main-1 {
+            width: 100%;
+            height: 97vh;
+            padding: 1px;
+            position: absolute;
+            animation: main 3s linear;
+        }
+
+        .sub-main-2 {
+            width: 100%;
+            height: 97vh;
+            padding: 1px;
+            z-index: 111;
+            position: absolute;
+            background-color: rgb(48, 47, 47);
+        }
+
+        @keyframes main {
+            0% {
+                z-index: 11111;
+                background-color: slateblue;
+            }
+
+            99% {
+                z-index: 11111;
+                background-color: steelblue;
+            }
+
+            100% {
+                z-index: 11111;
+                background-color: #fff;
+            }
+
+        }
+
+
+        .div {
+            width: 50px;
+            height: 50px;
+            margin: auto;
+            margin-top: 20%;
+            animation: load 1s infinite linear;
+        }
+
+        @keyframes load {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        img {
+            width: 100%;
+            height: 100%;
+        }
+
+        .text {
+            width: max-content;
+            height: 5%;
+            margin: auto;
+            margin-top: 1%;
+            font-size: 20px;
+            text-align: center;
+            font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+        }
+
+        .text-div {
+            width: 60%;
+            height: 25%;
+            margin: auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 4%;
+            background-color: darkslategrey;
+        }
+
+        .animation-text {
+            color: white;
+            font-size: 50px;
+            width: max-content;
+            position: relative;
+            text-transform: uppercase;
+            font-family: Verdana, Geneva, Tahoma, sans-serif;
+        }
+
+        .p1 {
+            text-transform: uppercase;
+            color: white;
+            font-size: 50px;
+            text-align: center;
+            margin-top: 12%;
+        }
+
+        .btn {
+            width: 40%;
+            height: 12%;
+            margin: auto;
+            display: flex;
+            margin-top: 3%;
+            justify-content: space-between;
+        }
+
+        .btn-1 {
+            border: none;
+            width: 48%;
+            height: 100%;
+            color: white;
+            font-size: 25px;
+            text-transform: uppercase;
+            background-color: rgb(66, 2, 185);
+            transition: .3 ease;
+        }
+
+        .btn-1:hover {
+            background-color: blueviolet;
+        }
+
+        .anim {
+            position: relative;
+            width: 100%;
+            height: 50px;
+            background-color:red ;
+        }
+
+        .anim::before {
+            content: "Provide all its services";
+            /* background-color: red; */
+            position: absolute;
+            width: 0;
+            font-size: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-right: 3px solid;
+            white-space: nowrap;
+            animation: change 15s infinite;
+            overflow: hidden;
+        }
+
+        @keyframes change {
+            0% {
+                width: 0px;
+                content: "Provide all its services";
+            }
+
+            22% {
+                content: "Provide all its services ";
+                width: 590px;
+            }
+
+            34% {
+                content: "Provide all its services ";
+            }
+
+            37% {
+                width: 0;
+                content: "Hosting Service";
+            }
+
+            57% {
+                content: "Hosting Service";
+                width: 400px;
+            }
+
+            65% {
+                content: "Hosting Service";
+            }
+
+            68% {
+                width: 0px;
+                content: "Digital Marketing Services";
+
+            }
+
+            85% {
+                width: 650px;
+                content: "Digital Marketing Services";
+            }
+
+            100% {
+                content: "Digital Marketing Services";
+                width: 0px;
+            }
+
+
+        }
+    </style>
+</head>
+
+<body>
+    <div class="main">
+        <div class="sub-main-1">
+            <div class="div">
+                <img src="https://static-00.iconduck.com/assets.00/spinner-loading-dots-icon-512x512-e95o2vj8.png"
+                    alt="">
+            </div>
+            <div class="text">Loading...</div>
+        </div>
+        <div class="sub-main-2">
+            <p class="p1">Welcome to Techno</p>
+            <div class="text-div">
+                <div class="animation-text">
+                    <div class="anim"></div>
+                </div>
+            </div>
+            <div class="btn">
+                <button class="btn-1">About us</button>
+                <button class="btn-1">how it work</button>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

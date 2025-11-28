@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animation of coffee</title>
+    <style>
+
+        .main{
+            width: 100%;
+        }
+        .slider{
+            width: 80%;
+            height: 20vh;
+            margin: auto;
+            padding: 1px;
+            overflow: hidden;
+            margin-top: 20%;
+            background-color: rgb(8, 8, 68);
+        }
+        .sub-slider{
+            width: 200%;
+            height: 80%;
+            background-color: gray;
+            margin-top: 1%;
+            display: flex;
+        }
+        .main-slider{
+            width: 50%;
+            height: 100%;
+            display: flex;
+            animation: slide 10s infinite;
+            background-color: darkcyan;
+        }
+        .main-slider-1{
+            width: 50%;
+            height: 100%;
+            display: flex;
+            /* animation: slide 10s infinite; */
+            background-color: darkcyan;
+        }
+        .div{
+            width: 19%;
+            height: 80%;
+            margin-top: 1%;
+            margin-left: 1%;
+            background-color: #fff;
+        }
+        .div:nth-child(1){
+            background-color: red;
+        }
+        .div:nth-child(2){
+            background-color: rgb(238, 255, 0);
+        }
+        .div:nth-child(3){
+            background-color: rgb(0, 255, 255);
+        }
+        .div:nth-child(4){
+            background-color: rgb(255, 0, 200);
+        }
+        .div:nth-child(5){
+            background-color: rgb(0, 102, 255);
+        }
+        @keyframes slide {
+            0%{
+                margin-left: -0%;
+            }
+            15%{
+                margin-left: -0%;
+            }
+            20%{
+                margin-left: -10%;
+            }
+            35%{
+                margin-left: -10%;
+            }
+            40%{
+                margin-left: -20%;
+            }
+            55%{
+                margin-left: -20%;
+            }
+            60%{
+                margin-left: -30%;
+            }
+            75%{
+                margin-left: -30%;
+            }
+            80%{
+                margin-left: -40%;
+            }
+            95%{
+                margin-left: -40%;
+            }
+            100%{
+                margin-left: -50%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="main">
+        <div class="slider">
+            <div class="sub-slider">
+                <div class="main-slider">
+                    <div class="div"></div>
+                    <div class="div"></div>
+                    <div class="div"></div>
+                    <div class="div"></div>
+                    <div class="div"></div>
+                </div>
+                <div class="main-slider-1">
+                    <div class="div"></div>
+                    <div class="div"></div>
+                    <div class="div"></div>
+                    <div class="div"></div>
+                    <div class="div"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,108 @@
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>battry</title>
+  </head>
+  <style>
+    body {
+      width: 100%;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      background: dimgray;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    .top {
+      width: 10%;
+      height: 5%;
+      background-color: #000;
+      border: 1px solid white;
+    }
+    .battry {
+      width: 18%;
+      height: 70%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      border: 2px solid white;
+    }
+    .percent {
+      font-size: 45px;
+      position: absolute;
+      z-index: 111;
+    }
+    .fill {
+      width: 100%;
+      height: 0%;
+      bottom: 0px;
+      position: absolute;
+    }
+    .add {
+      animation: charge 5s linear forwards;
+    }
+    button {
+      padding: 5px 15px;
+      font-size: 20px;
+      margin-top: 2%;
+      border: 1px solid #000;
+      background: transparent;
+    }
+    @keyframes charge {
+      0% {
+        height: 0%;
+        background: red;
+      }
+      25% {
+        height: 25%;
+        background: red;
+      }
+      50% {
+        height: 50%;
+        background: yellow;
+      }
+      75% {
+        height: 75%;
+        background: palegreen;
+      }
+      100% {
+        height: 100%;
+        background: rgb(3, 240, 3);
+      }
+    }
+  </style>
+  <body>
+    <div class="top"></div>
+    <div class="battry">
+      <div class="percent">0</div>
+      <div class="fill" id="fill"></div>
+    </div>
+    <button id="btn">Charge</button>
+    <script>
+      var btn = document.getElementById("btn");
+      var fill = document.getElementById("fill");
+      var battry = document.querySelector(".battry");
+      var per = document.querySelector(".percent");
+      console.log(battry);
+      let click = 0;
+
+      btn.addEventListener("click", () => {
+        if (click==1) {
+          
+        }
+        fill.classList.add("add");
+        const a = setInterval(() => {
+          click++;
+          per.innerHTML = click + "%";
+          if (click === 100) {
+            clearInterval(a);
+          }
+        }, 50);
+      });
+    </script>
+  </body>
+</html>

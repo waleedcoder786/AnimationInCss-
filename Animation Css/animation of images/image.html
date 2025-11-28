@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animation of images</title>
+    <style>
+        *{
+            margin: 0;
+            padding:0;
+            box-sizing: border-box;
+        }
+
+        /* img{
+            width: 24%;
+            height: 47vh;
+        } */
+        body{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #000;
+            min-height: 100vh;
+        }
+        .box{
+            position: relative;
+            width: 200px;
+            height: 200px;
+            transform-style: preserve-3d;
+            animation: rotate 20s linear infinite;
+        }
+        @keyframes rotate {
+            0%{
+                transform:perspective(1000px) rotate(0deg) rotateY(30deg);
+            }
+            100%{
+                transform:perspective(1000px) rotateX(360deg)  rotateY(30deg);
+            }
+            
+        }
+        .box span{
+            position: absolute;
+            top:0px;
+            left: 0px;
+            width: 100%;
+            height: 100%;
+            transform-origin: center;
+            transform: rotateX(calc(var(--i) * 45deg)) translateZ(300px);
+        }
+        img{
+            width: 100%;
+            height: 100%;
+        }
+    </style>
+</head>
+<body>
+        <div class="box">
+            <span style="--i:1;"><img src="./images/630202505bf59.png" alt=""></span>
+            <span style="--i:2;"><img src="./images/team-1.jpg" alt=""></span>
+            <span style="--i:3;"><img src="./images/team1-1.jpg" alt=""></span>
+            <span style="--i:4;"><img src="./images/team2 (1).jpg" alt=""></span>
+            <span style="--i:5;"><img src="./images/team6.jpg" alt=""></span>
+            <span style="--i:8;"><img src="./images/6303fb4e4576a.png" alt=""></span>
+            <span style="--i:6;"><img src="./images/team8.jpg" alt=""></span>
+            <span style="--i:7;"><img src="./images/testimonials-4.jpg" alt=""></span>
+        </div>
+</body>
+</html>

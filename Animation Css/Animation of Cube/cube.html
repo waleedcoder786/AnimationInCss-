@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animation of Cube</title>
+    <style>
+        .main {
+            width: 100%;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        .sub-main{
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            perspective: 1000px;
+            align-items: center;
+            justify-content: center;
+            background-color: black;
+        }
+        h1{
+            color:white;
+            position: absolute;
+        }
+        .box{
+            width: 250px;
+            height: 250px;
+            position: relative;
+            /* border: 1px solid; */
+            transform-style: preserve-3d;
+            animation: 10s cube infinite linear;
+        }
+        @keyframes cube {
+            0%{
+                transform: rotateX(0deg) rotateY(0deg);
+            }  
+            100%{
+                transform: rotateX(360deg) rotateY(360deg);
+            }            
+        }
+        .box div{
+            position: absolute;
+            width: 250px;
+            height: 250px;
+        }
+        .sub-box-1{
+            background-color: rgba(255, 0, 0, 0.479);
+            transform: rotateY(0deg) translateZ(125px);
+        }
+        .sub-box-2{
+            background-color: rgba(0, 0, 255, 0.459);
+            transform: rotateY(180deg) translateZ(125px);
+        }  
+        .sub-box-3{
+            background-color: rgba(255, 255, 0, 0.445);
+            transform: rotateY(90deg) translateZ(125px);
+        }  
+        .sub-box-4{
+            background-color: rgba(0, 128, 0, 0.466);
+            transform: rotateY(-90deg) translateZ(125px);
+        }  
+        .sub-box-5{
+            background-color: rgba(128, 0, 128, 0.473);
+            transform: rotateX(90deg) translateZ(125px);
+        }  
+        .sub-box-6{
+            background-color: rgba(255, 192, 203, 0.575);
+            transform: rotateX(-90deg) translateZ(125px);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="main">
+        <div class="sub-main">
+            <h1>Animated Cube</h1>  
+            <div class="box">
+                <div class="sub-box-1"></div>
+                <div class="sub-box-2"></div>
+                <div class="sub-box-3"></div>
+                <div class="sub-box-4"></div>
+                <div class="sub-box-5"></div>
+                <div class="sub-box-6"></div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
